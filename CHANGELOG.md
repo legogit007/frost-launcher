@@ -6,6 +6,8 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.0.3] - 2026-12-10
+
 ### Added
 
 - Settings › Show Details shows the TMDB logo with the TMDB notice, as TMDB's terms require.

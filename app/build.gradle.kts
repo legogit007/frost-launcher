@@ -32,8 +32,8 @@ android {
         // (Watch Next); Power Off and the Sleep Timer need API 28 (the lock-screen action).
         minSdk = 24
         targetSdk = 37
-        versionCode = 3
-        versionName = "1.0.2"
+        versionCode = 4
+        versionName = "1.0.3"
     }
 
     signingConfigs {
@@ -43,6 +43,8 @@ android {
                 storePassword = releaseSigning.getProperty("storePassword")
                 keyAlias = releaseSigning.getProperty("keyAlias")
                 keyPassword = releaseSigning.getProperty("keyPassword")
+                // v2 alone covers Android 7+; v3 is added so the key can be rotated later.
+                enableV3Signing = true
             }
         }
     }

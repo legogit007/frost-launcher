@@ -15,7 +15,7 @@
 The shows you're watching fill the top of the screen, your apps sit on a frosted glass dock below,
 and Quick Settings is one press of the Home button away.
 
-[Features](#features) · [Get started](#get-started) · [Build](#building) ·
+[Features](#features) · [Get started](#get-started) · [Download](#download) · [Build](#building) ·
 [Privacy](#privacy) · [Contributing](#contributing) · [License](#license)
 
 </div>
@@ -59,12 +59,35 @@ prompts, so those steps continue in the full-screen Settings.
 
 ## Get started
 
-1. Build the APK (see [Building](#building)) and install it on your TV with `adb`.
+1. Download `FrostLauncher-<version>.apk` from the
+   [latest release](https://github.com/legogit007/frost-launcher/releases/latest) and install it
+   on your TV (see [Download](#download)), or build it yourself (see [Building](#building)).
 2. Open **Frost** from the TV's app list.
 3. Turn on the **Frost Home button** service when Frost asks (Settings › Home Screen › Home
    button). The remote's Home button now opens Frost.
 4. Optional: in Settings › Show Details, turn on online details and add your own
    [TMDB API key](https://www.themoviedb.org/settings/api) for summaries and recommendations.
+
+## Download
+
+Signed APKs are on the [Releases](https://github.com/legogit007/frost-launcher/releases) page.
+Releases are immutable: once published, their files and tags can't be changed. To check a download
+with the [GitHub CLI](https://cli.github.com/):
+
+```bash
+gh release verify-asset v1.0.3 FrostLauncher-1.0.3.apk --repo legogit007/frost-launcher
+```
+
+Every official APK is signed with the same key. Its SHA-256 certificate fingerprint is:
+
+```text
+5f9c9ed74e787b8449de7a58193a0a68ec615f5cd0f28e7afb8ab67e002e2748
+```
+
+Compare it with `apksigner verify --print-certs FrostLauncher-1.0.3.apk` (Android SDK
+build-tools), or with an app such as [AppVerifier](https://github.com/soupslurpr/AppVerifier)
+using the package name `app.frostlauncher`. An APK with a different fingerprint isn't ours, and
+Android won't install it as an update.
 
 ## Requirements
 
