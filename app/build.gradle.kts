@@ -152,4 +152,10 @@ dependencies {
     testImplementation(libs.truth)
     testImplementation(libs.org.json)
     testImplementation(libs.kotlinx.coroutines.test)
+
+    constraints {
+        // Truth 1.4.5 brings in Guava 33.4.3-android, which has a published security advisory.
+        // A minimum only: a newer Truth that needs a higher version still wins.
+        testImplementation("com.google.guava:guava:${libs.versions.guavaAndroid.get()}")
+    }
 }

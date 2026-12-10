@@ -35,6 +35,8 @@ commonsLang3 = "3.18.0"
 jose4j = "0.9.6"
 jdom2 = "2.0.6.1"
 wire = "6.4.5"
+# Truth 1.4.5 (the newest release) brings in Guava 33.4.3-android in the unit tests.
+guavaAndroid = "33.7.2-android"
 
 [libraries]
 androidx-core-ktx = { module = "androidx.core:core-ktx", version.ref = "coreKtx" }
