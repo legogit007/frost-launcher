@@ -105,6 +105,20 @@ kotlin {
     }
 }
 
+// Android Lint resolves its own libraries in AGP's androidLintTool configuration, apart from the
+// plugin classpath. Raise the ones with security advisories; see gradle/libs.versions.toml.
+configurations.configureEach {
+    if (name == "androidLintTool") {
+        listOf(
+            "org.bouncycastle:bcprov-jdk18on:${libs.versions.bouncycastle.get()}",
+            "org.bouncycastle:bcpkix-jdk18on:${libs.versions.bouncycastle.get()}",
+            "com.google.guava:guava:${libs.versions.guava.get()}",
+            "org.apache.httpcomponents:httpclient:${libs.versions.httpclient.get()}",
+            "org.apache.commons:commons-lang3:${libs.versions.commonsLang3.get()}",
+        ).forEach { dependencyConstraints.add(project.dependencies.constraints.create(it)) }
+    }
+}
+
 dependencies {
     coreLibraryDesugaring(libs.desugar.jdk.libs)
 
@@ -138,4 +152,10 @@ dependencies {
     testImplementation(libs.truth)
     testImplementation(libs.org.json)
     testImplementation(libs.kotlinx.coroutines.test)
+
+    constraints {
+        // Truth 1.4.5 brings in Guava 33.4.3-android, which has a published security advisory.
+        // A minimum only: a newer Truth that needs a higher version still wins.
+        testImplementation("com.google.guava:guava:${libs.versions.guavaAndroid.get()}")
+    }
 }

@@ -23,6 +23,20 @@ uiautomator = "2.4.1"
 truth = "1.4.5"
 # Android's org.json is a stub in JVM unit tests; the real library replaces it there.
 orgJson = "20260814"
+# Minimum versions for libraries that AGP 9.5.3 (the newest stable release), its Android Lint
+# and Macrobenchmark 1.5.0 bring in at versions with published security advisories. Constraints
+# only set a floor: a newer AGP or Macrobenchmark that needs a higher version still wins, and
+# each line can go once that release ships a fixed version. build.gradle.kts repeats the AGP
+# ones for the plugin classpath; keep the two in step.
+bouncycastle = "1.85"
+guava = "33.7.2-jre"
+httpclient = "4.5.13"
+commonsLang3 = "3.18.0"
+jose4j = "0.9.6"
+jdom2 = "2.0.6.1"
+wire = "6.4.5"
+# Truth 1.4.5 (the newest release) brings in Guava 33.4.3-android in the unit tests.
+guavaAndroid = "33.7.2-android"
 
 [libraries]
 androidx-core-ktx = { module = "androidx.core:core-ktx", version.ref = "coreKtx" }

@@ -6,6 +6,13 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Security
+
+- The build raises the versions of Bouncy Castle, Guava, Apache HttpClient, Apache Commons Lang,
+  jose4j, JDOM and Wire that the Android Gradle plugin, Android Lint, Macrobenchmark and Truth
+  bring in, to versions without the published advisories. They come from the build, test and
+  profiling tools, not from the app's own dependencies.
+
 ## [1.0.3] - 2026-12-10
 
 ### Added
