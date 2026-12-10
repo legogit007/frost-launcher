@@ -42,10 +42,30 @@ baselineProfile {
     useConnectedDevices = true
 }
 
+// Android Lint resolves its own libraries in AGP's androidLintTool configuration, apart from the
+// plugin classpath. Raise the ones with security advisories; see gradle/libs.versions.toml.
+configurations.configureEach {
+    if (name == "androidLintTool") {
+        listOf(
+            "org.bouncycastle:bcprov-jdk18on:${libs.versions.bouncycastle.get()}",
+            "org.bouncycastle:bcpkix-jdk18on:${libs.versions.bouncycastle.get()}",
+            "com.google.guava:guava:${libs.versions.guava.get()}",
+            "org.apache.httpcomponents:httpclient:${libs.versions.httpclient.get()}",
+            "org.apache.commons:commons-lang3:${libs.versions.commonsLang3.get()}",
+        ).forEach { dependencyConstraints.add(dependencies.constraints.create(it)) }
+    }
+}
+
 dependencies {
     implementation(libs.androidx.test.ext.junit)
     implementation(libs.androidx.uiautomator)
     implementation(libs.androidx.benchmark.macro.junit4)
+
+    constraints {
+        // Macrobenchmark 1.5.0 brings in wire-runtime 6.4.0, which has a published security
+        // advisory. A minimum only: a newer Macrobenchmark that needs a higher version still wins.
+        implementation("com.squareup.wire:wire-runtime:${libs.versions.wire.get()}")
+    }
 }
 
 androidComponents {

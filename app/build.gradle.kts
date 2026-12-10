@@ -105,6 +105,20 @@ kotlin {
     }
 }
 
+// Android Lint resolves its own libraries in AGP's androidLintTool configuration, apart from the
+// plugin classpath. Raise the ones with security advisories; see gradle/libs.versions.toml.
+configurations.configureEach {
+    if (name == "androidLintTool") {
+        listOf(
+            "org.bouncycastle:bcprov-jdk18on:${libs.versions.bouncycastle.get()}",
+            "org.bouncycastle:bcpkix-jdk18on:${libs.versions.bouncycastle.get()}",
+            "com.google.guava:guava:${libs.versions.guava.get()}",
+            "org.apache.httpcomponents:httpclient:${libs.versions.httpclient.get()}",
+            "org.apache.commons:commons-lang3:${libs.versions.commonsLang3.get()}",
+        ).forEach { dependencyConstraints.add(dependencies.constraints.create(it)) }
+    }
+}
+
 dependencies {
     coreLibraryDesugaring(libs.desugar.jdk.libs)
 
