@@ -52,7 +52,7 @@ configurations.configureEach {
             "com.google.guava:guava:${libs.versions.guava.get()}",
             "org.apache.httpcomponents:httpclient:${libs.versions.httpclient.get()}",
             "org.apache.commons:commons-lang3:${libs.versions.commonsLang3.get()}",
-        ).forEach { dependencyConstraints.add(dependencies.constraints.create(it)) }
+        ).forEach { dependencyConstraints.add(project.dependencies.constraints.create(it)) }
     }
 }
 
