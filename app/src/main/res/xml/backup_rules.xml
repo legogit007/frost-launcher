@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 11 and older read these instead of data_extraction_rules.xml; keep the two in step.
+     Only settings and the home screen's app order are backed up: picked photos stay on the
+     device and the TMDB key (show_details_keys.xml) is the user's own credential. -->
+<full-backup-content>
+    <include domain="sharedpref" path="launcher_settings.xml" />
+    <include domain="sharedpref" path="home_screen.xml" />
+</full-backup-content>

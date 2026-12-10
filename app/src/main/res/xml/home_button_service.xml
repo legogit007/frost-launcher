@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Key filtering, and window-opened events with no window content: an event says only which
+     app's window opened (package and class names). They keep the recent-apps switcher's list and,
+     where Android sends Home to the TV's own launcher, show when its home screen opens
+     (HomeButtonService). Not an accessibility tool (Google Play reserves that for apps built for
+     people with disabilities), so the app shows its own disclosure before the user turns this on. -->
+<accessibility-service xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:accessibilityEventTypes="typeWindowStateChanged"
+    android:accessibilityFlags="flagRequestFilterKeyEvents"
+    android:canRequestFilterKeyEvents="true"
+    android:canRetrieveWindowContent="false"
+    android:description="@string/home_button_service_description"
+    android:isAccessibilityTool="false"
+    tools:targetApi="31"
+    android:notificationTimeout="0" />

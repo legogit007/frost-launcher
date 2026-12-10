@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-feature
+        android:name="android.software.leanback"
+        android:required="true" />
+    <uses-feature
+        android:name="android.hardware.touchscreen"
+        android:required="false" />
+
+    <!-- Quick Settings shows whether the TV is on Wi-Fi or Ethernet. -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <!-- Continue watching: TvProvider serves other apps' searchable Watch Next rows to holders.
+         Asked for in Settings › Home Screen. -->
+    <uses-permission android:name="android.permission.READ_TV_LISTINGS" />
+    <!-- Continue watching artwork is served over https by each app. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Quick Settings' Bluetooth button: Google TV guards its accessory pairing screen with it.
+         Asked for on first use; Frost makes no Bluetooth connections itself. -->
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+    <!-- Delete App opens Android's uninstall confirmation. -->
+    <uses-permission android:name="android.permission.REQUEST_DELETE_PACKAGES" />
+
+    <!-- Package visibility: see every app that has a TV launch point, and the TV's own launcher
+         (whether Android sends Home there instead of to Frost). -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.HOME" />
+        </intent>
+        <!-- Whether the TV has Google TV's accessory pairing and Google Home panel; other TVs
+             get their Bluetooth settings, and no Google Home tab. -->
+        <intent>
+            <action android:name="com.google.android.intent.action.CONNECT_INPUT" />
+        </intent>
+        <intent>
+            <action android:name="com.google.android.libraries.tv.smarthome.intent.action.OPEN_SMART_HOME" />
+        </intent>
+        <!-- Whether the TV keeps a Watch Next list (TvProvider), before asking to read it. -->
+        <provider android:authorities="android.media.tv" />
+        <!-- Open in Play Store sends app pages to Google Play itself; Fire TV, which has no Play,
+             gets the Amazon Appstore's pages. -->
+        <package android:name="com.android.vending" />
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="amzn" />
+        </intent>
+    </queries>
+
+    <application
+        android:name=".FrostApplication"
+        android:allowBackup="true"
+        android:banner="@drawable/banner"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.Frost">
+
+        <activity
+            android:name=".MainActivity"
+            android:clearTaskOnLaunch="true"
+            android:configChanges="keyboard|keyboardHidden|navigation"
+            android:excludeFromRecents="true"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:stateNotNeeded="true">
+
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.HOME" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Settings: a tile on Frost's home screen and in the device's own app list, and the
+             gear on Frost's page in Android's app settings. -->
+        <activity
+            android:name=".feature.settings.SettingsActivity"
+            android:banner="@drawable/banner_settings"
+            android:exported="true"
+            android:label="@string/settings_app_name"
+            android:taskAffinity="app.frostlauncher.settings">
+
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+            </intent-filter>
+
+            <intent-filter>
+                <action android:name="android.intent.action.APPLICATION_PREFERENCES" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <!-- Shown on the next launch after a crash. Not exported: only Frost opens it. -->
+        <activity
+            android:name=".core.crash.CrashReportActivity"
+            android:excludeFromRecents="true"
+            android:exported="false" />
+
+        <!-- Settings in Quick Settings hands pickers and permission prompts to SettingsActivity
+             through this alias. Not exported, so other apps can't start those steps. -->
+        <activity-alias
+            android:name=".feature.settings.SettingsHandoff"
+            android:exported="false"
+            android:targetActivity=".feature.settings.SettingsActivity" />
+
+        <!-- Opened and closed at once by the Home button service shortly after a boot, so the
+             screen in front reports itself. Not exported; draws nothing. -->
+        <activity
+            android:name=".system.StockHomeProbeActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:noHistory="true"
+            android:taskAffinity=""
+            android:theme="@style/Theme.Frost.Probe" />
+
+        <service
+            android:name=".system.HomeButtonService"
+            android:exported="false"
+            android:label="@string/home_button_service_label"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.accessibilityservice"
+                android:resource="@xml/home_button_service" />
+        </service>
+    </application>
+</manifest>

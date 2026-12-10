@@ -1,0 +1,62 @@
+# detekt rules on top of the default configuration (build-upon-default-config).
+# Tuned for Jetpack Compose: composables are PascalCase, take many optional parameters and hold
+# design values in place.
+
+complexity:
+  LongParameterList:
+    functionThreshold: 8
+    # Manual dependency injection: view models take their repositories in the constructor.
+    constructorThreshold: 12
+    ignoreDefaultParameters: true
+    ignoreAnnotated: ["Composable"]
+  LongMethod:
+    threshold: 120
+    ignoreAnnotated: ["Composable"]
+  CyclomaticComplexMethod:
+    threshold: 20
+    ignoreAnnotated: ["Composable"]
+  TooManyFunctions:
+    thresholdInFiles: 30
+    thresholdInClasses: 25
+    thresholdInObjects: 25
+    thresholdInInterfaces: 15
+    ignorePrivate: true
+  NestedBlockDepth:
+    threshold: 5
+  ComplexCondition:
+    threshold: 6
+
+naming:
+  FunctionNaming:
+    ignoreAnnotated: ["Composable"]
+  MatchingDeclarationName:
+    # A file is named after its main composable, which may follow a small model class.
+    active: false
+
+style:
+  MagicNumber:
+    # Sizes, colours and timings are design tokens written where they're used.
+    active: false
+  MaxLineLength:
+    maxLineLength: 100
+    excludeCommentStatements: true
+  ReturnCount:
+    max: 4
+    excludeGuardClauses: true
+  UnusedPrivateMember:
+    ignoreAnnotated: ["Preview"]
+  DestructuringDeclarationWithTooManyEntries:
+    maxDestructuringEntries: 5
+  LoopWithTooManyJumpStatements:
+    maxJumpCount: 3
+
+exceptions:
+  SwallowedException:
+    # Failures that are an expected answer (no such app, no network, bad JSON) map to null.
+    allowedExceptionNameRegex: "_|(ignore|expected|e).*"
+  TooGenericExceptionCaught:
+    excludes: ["**/core/crash/**"]
+
+performance:
+  SpreadOperator:
+    active: false

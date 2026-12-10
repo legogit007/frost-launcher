@@ -1,0 +1,198 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Frost Launcher</string>
+    <!-- The Settings tile on the home screen and in the device's app list. -->
+    <string name="settings_app_name">Frost Settings</string>
+    <!-- The Settings tile's face on Frost's home screen: the app's name over what it opens. -->
+    <string name="settings_tile_title" translatable="false">Frost</string>
+    <string name="settings_tile_subtitle">Settings</string>
+
+    <string name="home_button_service_label">Frost Home button</string>
+    <string name="home_button_service_description">Lets Frost Launcher answer the remote\'s Home button: press to go to Frost, press twice to see your recent apps, hold to open Quick Settings. To list recent apps, it notes which app opens (only the app\'s name, kept until the TV restarts). It also opens Frost when the TV shows its own home screen, such as after a restart, and lets Quick Settings and the Sleep Timer put the TV to sleep. Frost doesn\'t read what\'s on screen or what you type, and collects no data.</string>
+
+    <string name="featured_resume">Resume</string>
+    <string name="featured_more_info">More Info</string>
+    <!-- Featured row: the button for a series or movie trending today; searches the TV for it. -->
+    <string name="featured_search">Search</string>
+    <string name="featured_watch_in_nuvio">Watch in Nuvio</string>
+    <!-- Featured row: shown above the buttons, where the app's name goes for a show being watched. -->
+    <string name="featured_trending">Trending today</string>
+    <string name="featured_starring">Starring</string>
+    <string name="featured_episode">S%1$s E%2$s</string>
+    <string name="featured_minutes">%1$d min</string>
+    <string name="featured_hours_minutes">%1$d hr %2$d min</string>
+    <string name="featured_minutes_left">%1$d min left</string>
+    <string name="featured_about_show">About the show</string>
+    <string name="featured_details_from">Details from %1$s</string>
+    <string name="featured_position">%1$d of %2$d</string>
+    <string name="featured_full_screen_hint">Press up for full screen</string>
+
+    <string name="home_profile">Profile</string>
+    <string name="home_button_off_notice">Home button is off. Turn it on in Frost Settings › Home Screen.</string>
+
+    <!-- An app's long-press menu. -->
+    <string name="app_menu_edit_home_screen">Edit Home Screen</string>
+    <string name="app_menu_hide_app">Hide App</string>
+    <string name="app_menu_open_in_store">Open in Play Store</string>
+    <string name="app_menu_open_in_appstore">Open in Appstore</string>
+    <string name="app_menu_delete_app">Delete App</string>
+
+    <!-- The recent-apps switcher (press Home twice). The card at the end is the home screen. -->
+    <string name="app_switcher_home">Home Screen</string>
+
+    <!-- Quick Settings tabs. -->
+    <string name="quick_settings_google_home">Google Home</string>
+    <string name="quick_settings_launcher_settings">Frost Settings</string>
+    <string name="quick_settings_controls">Controls</string>
+    <string name="quick_settings_sleep_timer_on">Sleep Timer on</string>
+
+    <string name="quick_settings_power_off">Power Off</string>
+    <string name="quick_settings_wifi">Wi‑Fi</string>
+    <string name="quick_settings_ethernet">Ethernet</string>
+    <string name="quick_settings_offline">Offline</string>
+    <string name="quick_settings_audio">Audio</string>
+    <string name="quick_settings_sleep_timer">Sleep Timer</string>
+    <string name="quick_settings_cancel_timer">Cancel Timer</string>
+    <string name="quick_settings_bluetooth">Bluetooth</string>
+    <string name="quick_settings_accessibility">Accessibility</string>
+    <string name="quick_settings_settings">Settings</string>
+    <string name="quick_settings_search">Search</string>
+
+    <string name="sleep_timer_two_hours">2 Hours</string>
+    <string name="sleep_timer_one_hour">1 Hour</string>
+    <string name="sleep_timer_thirty_minutes">30 Minutes</string>
+    <string name="sleep_timer_fifteen_minutes">15 Minutes</string>
+
+    <!-- Home button disclosure. Shown before the user is sent to turn the service on. -->
+    <string name="disclosure_title">Use your remote\'s Home button with Frost</string>
+    <string name="disclosure_body">Frost Launcher uses an Android accessibility service, “Frost Home button”, to:</string>
+    <string name="disclosure_point_home">Open Frost when you press Home</string>
+    <string name="disclosure_point_hold">Open Quick Settings when you hold Home</string>
+    <string name="disclosure_point_recent_apps">Show the apps you\'ve opened when you press Home twice, so you can go back to one or close it</string>
+    <string name="disclosure_point_restart">Open Frost when the TV shows its own home screen, such as after a restart</string>
+    <string name="disclosure_point_sleep">Put the TV to sleep from Quick Settings and the Sleep Timer</string>
+    <string name="disclosure_privacy">The service only watches for the Home button and for which app opens (only the app\'s name, kept on this TV until it restarts, for the recent apps list). It doesn\'t read what\'s on screen, see what you type, or collect, save or share any data. You can turn it off any time in Android Settings › Accessibility.</string>
+    <string name="disclosure_agree">Agree and turn on</string>
+    <string name="disclosure_not_now">Not now</string>
+
+    <!-- Settings. -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_on">On</string>
+    <string name="settings_off">Off</string>
+    <string name="settings_system">System default</string>
+
+    <string name="settings_category_apps">Apps</string>
+    <string name="settings_columns">Apps per row</string>
+    <string name="settings_order">Sort order</string>
+    <string name="settings_order_custom">Custom</string>
+    <string name="settings_order_alphabetical">Alphabetical</string>
+    <string name="settings_app_names">App names</string>
+    <string name="settings_app_names_summary">Show the selected app\'s name under it. Apps in the top row show no name.</string>
+    <string name="settings_hidden_apps">Hidden apps</string>
+    <string name="settings_hidden_apps_none">None</string>
+    <plurals name="settings_hidden_apps_count">
+        <item quantity="one">%d app</item>
+        <item quantity="other">%d apps</item>
+    </plurals>
+    <string name="settings_app_shown">Shown</string>
+    <string name="settings_app_hidden">Hidden</string>
+
+    <string name="settings_category_look">Appearance</string>
+    <string name="settings_glass">Glass</string>
+    <string name="settings_glass_summary">How clear or frosted panels look. Solid makes them opaque.</string>
+    <string name="settings_glass_light">Light</string>
+    <string name="settings_glass_standard">Standard</string>
+    <string name="settings_glass_frosty">Frosty</string>
+    <string name="settings_glass_solid">Solid</string>
+    <string name="settings_wallpaper">Wallpaper</string>
+    <string name="settings_wallpaper_deep_blue">Deep Blue</string>
+    <string name="settings_wallpaper_aurora">Aurora</string>
+    <string name="settings_wallpaper_sunset">Sunset</string>
+    <string name="settings_wallpaper_graphite">Graphite</string>
+    <string name="settings_your_photo">Your photo</string>
+    <string name="settings_choose_wallpaper_photo">Choose a wallpaper photo…</string>
+    <string name="settings_reduce_motion">Reduce motion</string>
+    <string name="settings_reduce_motion_summary">Stop the sway of the selected app and the slide between shows. System default follows the TV\'s animation setting.</string>
+
+    <string name="settings_category_clock">Clock &amp; Profile</string>
+    <string name="settings_show_clock">Show clock</string>
+    <string name="settings_time_format">Time format</string>
+    <string name="settings_time_12">12-hour</string>
+    <string name="settings_time_24">24-hour</string>
+    <string name="settings_profile_picture">Profile picture</string>
+    <string name="settings_avatar_silhouette">Silhouette</string>
+    <string name="settings_avatar_snowflake">Snowflake</string>
+    <string name="settings_avatar_star">Star</string>
+    <string name="settings_avatar_heart">Heart</string>
+    <string name="settings_avatar_moon">Moon</string>
+    <string name="settings_choose_profile_photo">Choose a profile photo…</string>
+    <string name="settings_photo_failed">Couldn\'t open that photo</string>
+
+    <string name="settings_category_home">Home Screen</string>
+    <string name="settings_continue_watching">Continue watching</string>
+    <string name="settings_continue_watching_summary">Show what you\'re watching at the top of the home screen</string>
+    <string name="settings_auto_advance_featured">Rotate shows automatically</string>
+    <string name="settings_auto_advance_featured_summary">Move to the next show after 10 seconds without a button press</string>
+    <string name="settings_continue_watching_access">Continue watching permission</string>
+    <string name="settings_continue_watching_access_summary">Let Frost read what you\'re watching from your apps</string>
+    <string name="settings_recommendations">Recommendations</string>
+    <string name="settings_open_picks_in_nuvio">Open recommendations in Nuvio</string>
+    <string name="settings_open_picks_in_nuvio_summary">Show a recommendation\'s page in Nuvio instead of searching the TV for it</string>
+    <string name="settings_recommendations_summary">Add 4 shows and movies trending on TMDB today after the ones you\'re watching. Needs a TMDB API key, added in Show Details. Only the key and your language are sent.</string>
+    <string name="settings_access_allowed">Allowed</string>
+    <string name="settings_access_allow">Allow…</string>
+    <string name="settings_access_unavailable">Not available on this TV</string>
+    <string name="settings_home_button">Home button</string>
+    <string name="settings_home_button_summary">Press Home to open Frost, press twice for recent apps, hold for Quick Settings</string>
+    <string name="settings_home_button_turn_on">Turn on…</string>
+    <string name="settings_open_over_stock_home">Open Frost after restart</string>
+    <string name="settings_open_over_stock_home_summary">Open Frost whenever the TV shows its own home screen, such as after a restart</string>
+
+    <string name="settings_category_show_details">Show Details</string>
+    <string name="settings_look_up_show_details">Look up details online</string>
+    <string name="settings_look_up_show_details_summary">Add summaries, genres and cast from TVmaze, and age ratings from TMDB if you add a key. When on, the title or ID of each show you\'re watching is sent to them.</string>
+    <string name="settings_tmdb_key">TMDB API key</string>
+    <string name="settings_tmdb_key_summary">Optional. Adds movie details, age ratings and better matches. Get a free key at themoviedb.org › Settings › API.</string>
+    <string name="settings_tmdb_key_not_set">Not set</string>
+    <string name="settings_tmdb_key_set">Added</string>
+    <string name="settings_tmdb_key_remove">Remove TMDB key</string>
+    <string name="settings_tmdb_key_hint">Enter your TMDB API key</string>
+    <string name="settings_tmdb_key_save">Check and save</string>
+    <string name="settings_tmdb_key_checking">Checking…</string>
+    <string name="settings_tmdb_key_saved">TMDB key saved</string>
+    <string name="settings_tmdb_key_unchecked">Key saved, but TMDB couldn\'t be reached to check it</string>
+    <string name="settings_tmdb_key_rejected">TMDB didn\'t accept that key</string>
+    <string name="settings_tmdb_key_removed">TMDB key removed</string>
+    <string name="settings_tmdb_key_stays_here">The key stays on this TV. It isn\'t included in backups.</string>
+    <string name="settings_credits_tmdb">This product uses TMDB and the TMDB APIs but is not endorsed, certified, or otherwise approved by TMDB.</string>
+    <string name="settings_credits_tmdb_logo">TMDB</string>
+    <string name="settings_credits_tvmaze">TV show information from TVmaze (tvmaze.com), licensed CC BY-SA.</string>
+
+    <string name="settings_category_backup">Backup &amp; Restore</string>
+    <string name="settings_back_up_now">Back up now</string>
+    <string name="settings_backup_saved">Backup saved to %1$s</string>
+    <string name="settings_backup_failed">Couldn\'t save the backup</string>
+    <string name="settings_restore">Restore %1$s</string>
+    <string name="settings_no_backups">No backups yet</string>
+    <string name="settings_open_backup_file">Open a backup file…</string>
+    <string name="settings_restored">Settings restored</string>
+    <string name="settings_restore_failed">This file isn\'t a Frost Launcher backup</string>
+    <string name="settings_reset">Reset all settings</string>
+    <string name="settings_reset_summary">Restores every setting and the app order to their defaults, and removes your photos and TMDB key. Backups are kept.</string>
+    <string name="settings_reset_confirm">Press again to reset</string>
+    <string name="settings_reset_done">All settings reset</string>
+    <string name="settings_backup_note">Backups are saved in the Download › Frost Launcher folder. Photos aren\'t included.</string>
+
+    <string name="settings_category_about">About</string>
+    <string name="settings_version">Version</string>
+    <string name="settings_privacy_policy">Privacy policy</string>
+    <string name="settings_licenses">Open-source licenses</string>
+    <string name="settings_licenses_summary">Inter font (SIL OFL 1.1); AndroidX, Kotlin, Coil, Okio, Backdrop and ZXing (Apache 2.0)</string>
+    <string name="settings_not_affiliated">Frost Launcher is an independent app. It isn\'t affiliated with or endorsed by Google.</string>
+
+    <!-- Crash report, shown on the next launch after a crash -->
+    <string name="crash_report_title">Frost stopped unexpectedly</string>
+    <string name="crash_report_explanation">To help fix it, scan this code with your phone\'s camera and send the text to whoever gave you Frost, or take a photo of this screen. The report stays on this TV and is not sent anywhere.</string>
+    <string name="crash_report_qr_description">QR code of the crash report</string>
+    <string name="crash_report_done">Close report and open Frost</string>
+</resources>

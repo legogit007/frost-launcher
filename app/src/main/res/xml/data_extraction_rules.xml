@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Settings and the home screen's app order go to cloud backup and device transfer. Picked
+     photos stay on the device: they may be personal and can be chosen again. The TMDB key
+     (show_details_keys.xml) is left out on purpose: it is the user's own credential. -->
+<data-extraction-rules>
+    <cloud-backup>
+        <include domain="sharedpref" path="launcher_settings.xml" />
+        <include domain="sharedpref" path="home_screen.xml" />
+    </cloud-backup>
+    <device-transfer>
+        <include domain="sharedpref" path="launcher_settings.xml" />
+        <include domain="sharedpref" path="home_screen.xml" />
+    </device-transfer>
+</data-extraction-rules>

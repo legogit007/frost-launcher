@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="400" viewBox="0 0 1280 400" role="img" aria-labelledby="title desc">
+  <title id="title">Frost Launcher</title>
+  <desc id="desc">The Frost Launcher snowflake icon beside the name and the tagline: a frosted glass home screen for Android TV.</desc>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3A6EA5"/>
+      <stop offset="1" stop-color="#1B1F3A"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.22" cy="0.2" r="0.7">
+      <stop offset="0" stop-color="#9CC8FF" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#9CC8FF" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="pane" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.34"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0.18"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="400" rx="28" fill="url(#sky)"/>
+  <rect width="1280" height="400" rx="28" fill="url(#glow)"/>
+  <!-- Faint drifting flakes -->
+  <g fill="#FFFFFF">
+    <circle cx="980" cy="70" r="3" opacity="0.35"/>
+    <circle cx="1120" cy="140" r="2" opacity="0.3"/>
+    <circle cx="1040" cy="300" r="2.5" opacity="0.25"/>
+    <circle cx="1200" cy="330" r="3" opacity="0.3"/>
+    <circle cx="880" cy="350" r="2" opacity="0.25"/>
+    <circle cx="1180" cy="60" r="2" opacity="0.3"/>
+    <circle cx="70" cy="340" r="2.5" opacity="0.25"/>
+  </g>
+  <!-- The app icon: a frosted pane with a snowflake (from res/drawable/ic_launcher_foreground.xml) -->
+  <g transform="translate(96 124) scale(4.5) translate(-30 -34)">
+    <path d="M40,34h28a10,10 0,0 1,10 10v20a10,10 0,0 1,-10 10h-28a10,10 0,0 1,-10 -10v-20a10,10 0,0 1,10 -10z" fill="url(#pane)"/>
+    <path d="M40,34h28a10,10 0,0 1,10 10v20a10,10 0,0 1,-10 10h-28a10,10 0,0 1,-10 -10v-20a10,10 0,0 1,10 -10z" fill="none" stroke="#FFFFFF" stroke-opacity="0.9" stroke-width="1.2"/>
+    <path d="M54,54L67.00,54.00M61.50,54.00l3.18,-3.18M61.50,54.00l3.18,3.18M54,54L60.50,65.26M57.75,60.50l4.35,1.16M57.75,60.50l-1.16,4.35M54,54L47.50,65.26M50.25,60.50l1.16,4.35M50.25,60.50l-4.35,1.16M54,54L41.00,54.00M46.50,54.00l-3.18,3.18M46.50,54.00l-3.18,-3.18M54,54L47.50,42.74M50.25,47.50l-4.35,-1.16M50.25,47.50l1.16,-4.35M54,54L60.50,42.74M57.75,47.50l-1.16,-4.35M57.75,47.50l4.35,-1.16" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/>
+  </g>
+  <g font-family="Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" fill="#FFFFFF">
+    <text x="420" y="196" font-size="92" font-weight="700" letter-spacing="-2">Frost Launcher</text>
+    <text x="424" y="256" font-size="34" font-weight="500" fill-opacity="0.85">A frosted glass home screen for Android TV</text>
+    <text x="424" y="306" font-size="24" font-weight="500" fill-opacity="0.6">Continue watching · Glass app dock · Quick Settings on the Home button</text>
+  </g>
+</svg>
