@@ -17,6 +17,7 @@ mapping*.txt
 /release/
 
 # Local tooling
-.claude/
+.claude/*
+!.claude/settings.json
 CLAUDE-SECURITY-*/
 node_modules/
