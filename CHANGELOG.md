@@ -6,6 +6,12 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+
+- Opening Frost from the TV's app list no longer closes it straight away. Frost flashed and
+  vanished whenever its home screen wasn't already open, such as the first time after installing
+  or after a restart.
+
 ### Security
 
 - The build raises the versions of Bouncy Castle, Guava, Apache HttpClient, Apache Commons Lang,

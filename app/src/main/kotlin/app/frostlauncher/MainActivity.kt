@@ -30,14 +30,10 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         // After a crash, show what happened before anything that could crash again.
         if (CrashReportActivity.showInstead(this)) return
-        // Opened from an app list rather than as Home: Android makes this a separate instance
-        // from the one Home shows, and the next Home press would start that one, losing anything
-        // in progress here (such as Edit Home Screen). Hand over to the Home instance instead.
-        if (savedInstanceState == null && isAppListLaunch(intent)) {
-            startActivity(homeIntent(this))
-            finish()
-            return
-        }
+        // Opened from an app list too, Frost shows itself here, as other launchers do. It must
+        // never hand over to homeIntent and finish: Android only gives Home's own task to the
+        // system, Recents or the chooser, so Frost's homeIntent comes back to this instance,
+        // which then closed itself (Frost flashed and vanished on Android 11 Google TV sets).
         setContent {
             FrostTheme(container.settingsRepository) {
                 LauncherApp(
@@ -92,10 +88,6 @@ class MainActivity : ComponentActivity() {
                 intent
             }
         }
-
-        /** A launch from an app list (or `am start`): MAIN, but not as Home. */
-        private fun isAppListLaunch(intent: Intent?): Boolean =
-            intent?.action == Intent.ACTION_MAIN && !intent.hasCategory(Intent.CATEGORY_HOME)
 
         /**
          * Brings the launcher forward to show the Nearby devices prompt, which needs an Activity
