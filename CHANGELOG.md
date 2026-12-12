@@ -6,6 +6,8 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.0.4] - 2026-12-12
+
 ### Fixed
 
 - Opening Frost from the TV's app list no longer closes it straight away. Frost flashed and

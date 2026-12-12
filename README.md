@@ -75,7 +75,7 @@ Releases are immutable: once published, their files and tags can't be changed. T
 with the [GitHub CLI](https://cli.github.com/):
 
 ```bash
-gh release verify-asset v1.0.3 FrostLauncher-1.0.3.apk --repo legogit007/frost-launcher
+gh release verify-asset v1.0.4 FrostLauncher-1.0.4.apk --repo legogit007/frost-launcher
 ```
 
 Every official APK is signed with the same key. Its SHA-256 certificate fingerprint is:
@@ -84,7 +84,7 @@ Every official APK is signed with the same key. Its SHA-256 certificate fingerpr
 5f9c9ed74e787b8449de7a58193a0a68ec615f5cd0f28e7afb8ab67e002e2748
 ```
 
-Compare it with `apksigner verify --print-certs FrostLauncher-1.0.3.apk` (Android SDK
+Compare it with `apksigner verify --print-certs FrostLauncher-1.0.4.apk` (Android SDK
 build-tools), or with an app such as [AppVerifier](https://github.com/soupslurpr/AppVerifier)
 using the package name `app.frostlauncher`. An APK with a different fingerprint isn't ours, and
 Android won't install it as an update.

@@ -32,8 +32,8 @@ android {
         // (Watch Next); Power Off and the Sleep Timer need API 28 (the lock-screen action).
         minSdk = 24
         targetSdk = 37
-        versionCode = 4
-        versionName = "1.0.3"
+        versionCode = 5
+        versionName = "1.0.4"
     }
 
     signingConfigs {
