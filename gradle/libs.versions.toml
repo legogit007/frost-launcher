@@ -8,7 +8,7 @@ coreKtx = "1.19.1"
 palette = "1.1.0"
 savedstate = "1.5.0"
 backdrop = "2.0.2"
-coil = "3.6.3"
+coil = "3.7.0"
 coroutines = "1.11.0"
 # java.time on Android 7 (API 24–25).
 desugarJdkLibs = "2.1.5"
